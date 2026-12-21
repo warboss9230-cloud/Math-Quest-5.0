@@ -1,0 +1,2 @@
+export function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));}
+export function bindNavigation(show){document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));}
