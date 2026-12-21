@@ -1,0 +1,23 @@
+import { state, save, updateUI } from "./core/storage.js";
+import { showPage, bindNavigation } from "./core/navigation.js";
+import { renderLevels } from "./features/levels.js";
+import { renderBooks, openBook, completeLesson } from "./features/study-book.js";
+import { startGame, showHint, exitGame } from "./features/game.js";
+import { bindRewards } from "./features/rewards.js";
+import { bindProfile } from "./features/profile.js";
+import { signUp, signIn, syncProgress } from "./supabase/auth.js";
+
+bindNavigation(showPage);
+renderLevels();
+renderBooks();
+bindRewards();
+bindProfile();
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>startGame(b.dataset.mode)));
+document.getElementById("hint").addEventListener("click",showHint);
+document.getElementById("exitGame").addEventListener("click",exitGame);
+document.getElementById("signUp").addEventListener("click",signUp);
+document.getElementById("signIn").addEventListener("click",signIn);
+document.getElementById("syncNow").addEventListener("click",syncProgress);
+document.getElementById("backBooks").addEventListener("click",()=>{document.getElementById("lessonPanel").classList.add("hidden");document.getElementById("bookGrid").classList.remove("hidden")});
+document.getElementById("completeLesson").addEventListener("click",completeLesson);
+updateUI();
