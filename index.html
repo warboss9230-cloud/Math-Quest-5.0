@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6655e8">
+  <title>Math Quest 5.0</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/study-book.css">
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="brand"><div><h1>🚀 Math Quest 5.0</h1><p>Learn • Play • Explore</p></div><div class="trophy">🏆 <b id="trophies">0</b></div></div>
+    <div class="stats">
+      <div>⭐ XP <b id="xp">0</b></div><div>🪙 Coins <b id="coins">100</b></div><div>🔥 Streak <b id="streak">0</b></div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="page active">
+      <article class="pet-card card"><div id="pet" class="pet">🐼</div><div class="grow"><h2>Hi, <span id="playerName">Player</span>!</h2><p>Panda Buddy is ready to learn with you.</p><div class="bar"><i id="happinessBar"></i></div><small>Pet happiness: <span id="happiness">70</span>%</small></div><button id="feedPet" class="soft">🍎 Feed</button></article>
+      <h2>Choose your adventure</h2>
+      <div class="tiles">
+        <button class="tile" data-page="levels"><span>🎓</span><b>Classes</b><small>Nursery to 10</small></button>
+        <button class="tile" data-page="study"><span>📚</span><b>Study Book</b><small>Read and practise</small></button>
+        <button class="tile" data-mode="quiz"><span>🧠</span><b>Quiz</b><small>Test your skills</small></button>
+        <button class="tile" data-mode="race"><span>🏎️</span><b>Math Race</b><small>60-second challenge</small></button>
+        <button class="tile" data-mode="boss"><span>🐉</span><b>Boss Battle</b><small>Beat the monster</small></button>
+        <button class="tile" data-page="rewards"><span>🎁</span><b>Rewards</b><small>Treasure and prizes</small></button>
+      </div>
+      <h2>Daily mission</h2><article class="card"><p>Answer 5 questions and earn XP.</p><div class="bar"><i id="missionBar"></i></div><small id="missionText">0 / 5 completed</small></article>
+    </section>
+    <section id="levels" class="page"><h2>🎓 Select your class</h2><p class="muted">Choose a level that matches the learner's school stage.</p><div id="levelGrid" class="level-grid"></div></section>
+    <section id="study" class="page"><h2>📚 Study Book Library</h2><p class="muted">Picture-led learning for little children, plus lessons for Classes 1–10.</p><div id="bookGrid" class="book-grid"></div><article id="lessonPanel" class="card hidden"><button id="backBooks" class="soft">← All books</button><h2 id="lessonTitle"></h2><div id="lessonContent"></div><button id="completeLesson" class="primary">⭐ Mark lesson complete</button></article></section>
+    <section id="game" class="page"><div class="card game-card"><div class="game-head"><b id="gameMode">Quiz</b><b id="gameTimer">Question 1</b></div><div class="bar"><i id="gameBar"></i></div><div id="gamePicture" class="game-picture">🐼</div><div id="question" class="question">1 + 1 = ?</div><div id="answers" class="answers"></div><p id="feedback" class="feedback">Choose an answer.</p><button id="hint" class="soft full">💡 Panda hint</button><button id="exitGame" class="link full">Exit game</button></div></section>
+    <section id="rewards" class="page"><h2>🎁 Rewards</h2><article class="card center"><div class="big">🎁</div><h3>Daily treasure chest</h3><p>Open once a day to win coins.</p><button id="treasure" class="primary">Open treasure</button><p id="treasureResult" class="muted"></p></article><article class="card center"><div class="big">🎡</div><h3>Lucky spin</h3><button id="spin" class="primary">Spin now</button><p id="spinResult"></p></article></section>
+    <section id="profile" class="page"><h2>👤 Player profile</h2><article class="card"><label>Your name<input id="nameInput" maxlength="30" placeholder="Enter player name"></label><button id="saveName" class="primary">Save name</button><p>Selected class: <b id="selectedLevel">Nursery</b></p><p>XP: <b id="profileXP">0</b> · Matches: <b id="matches">0</b></p><p>Best score: <b id="bestScore">0</b></p></article><article class="card"><h3>☁️ Online account</h3><p class="muted">Connect Supabase in <code>js/supabase/config.js</code> to enable sign-in and cloud sync.</p><label>Email<input id="email" type="email" placeholder="Email address"></label><label>Password<input id="password" type="password" placeholder="Password"></label><div class="button-row"><button id="signUp" class="primary">Create account</button><button id="signIn" class="soft">Sign in</button></div><p id="authStatus" class="muted"></p><button id="syncNow" class="soft">☁️ Sync progress</button></article></section>
+  </main>
+  <nav class="bottom-nav"><button data-page="home">🏠<small>Home</small></button><button data-page="levels">🎓<small>Classes</small></button><button data-page="study">📚<small>Books</small></button><button data-page="rewards">🎁<small>Rewards</small></button><button data-page="profile">👤<small>Profile</small></button></nav>
+</div>
+<script type="module" src="js/app.js"></script>
+</body></html>
