@@ -1,0 +1,67 @@
+[
+  {
+    "level": "Nursery",
+    "icon": "🧸",
+    "topics": "Numbers, colours, shapes"
+  },
+  {
+    "level": "LKG",
+    "icon": "🎈",
+    "topics": "Counting and matching"
+  },
+  {
+    "level": "UKG",
+    "icon": "🦋",
+    "topics": "Simple sums"
+  },
+  {
+    "level": "Class 1",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 2",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 3",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 4",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 5",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 6",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 7",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 8",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 9",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  },
+  {
+    "level": "Class 10",
+    "icon": "📘",
+    "topics": "Class-wise mathematics"
+  }
+]
