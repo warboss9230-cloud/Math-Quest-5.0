@@ -1,0 +1,2 @@
+import {state,save} from "../core/storage.js";
+export function bindProfile(){document.getElementById("saveName").addEventListener("click",()=>{state.name=document.getElementById("nameInput").value.trim()||"Player";save()})}
