@@ -1,0 +1,7 @@
+import {state,save} from "../core/storage.js";
+import {supabase,isConfigured} from "./client.js";
+const $=id=>document.getElementById(id);
+function status(msg){$("authStatus").textContent=msg}
+export async function signUp(){if(!isConfigured)return status("Add Supabase URL and publishable key in js/supabase/config.js first.");const email=$("email").value,password=$("password").value;if(!email||password.length<6)return status("Enter an email and a password of at least 6 characters.");const {error}=await supabase.auth.signUp({email,password,options:{data:{display_name:state.name}}});status(error?error.message:"Account request sent. Check your email if confirmation is enabled.")}
+export async function signIn(){if(!isConfigured)return status("Add Supabase URL and publishable key in js/supabase/config.js first.");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});status(error?error.message:"Signed in successfully.");if(data?.user)await syncProgress()}
+export async function syncProgress(){if(!isConfigured)return status("Supabase is not configured yet.");const {data:{user}}=await supabase.auth.getUser();if(!user)return status("Sign in first.");const payload={user_id:user.id,xp:state.xp,coins:state.coins,trophies:state.trophies,best_score:state.best,matches:state.matches,updated_at:new Date().toISOString()};const {error}=await supabase.from("game_progress").upsert(payload);status(error?error.message:"Progress synced to Supabase.");}
